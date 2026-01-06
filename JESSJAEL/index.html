@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JessJael - Moda Exclusiva</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Página de Inicio/Login -->
+    <div id="loginPage" class="page active">
+        <div class="hero-section">
+            <div class="logo-container">
+                <img src="logo.png" alt="JessJael Logo" class="main-logo">
+                <p class="tagline">Moda que define tu estilo</p>
+            </div>
+            
+            <div class="auth-container">
+                <div class="auth-tabs">
+                    <button class="tab-btn active" onclick="switchTab('login')">Iniciar Sesión</button>
+                    <button class="tab-btn" onclick="switchTab('register')">Registrarse</button>
+                </div>
+                
+                <div id="loginForm" class="auth-form active">
+                    <h2>Bienvenida/o🤗</h2>
+                    <input type="text" id="loginUsername" placeholder="Usuario" required>
+                    <input type="password" id="loginPassword" placeholder="Contraseña" required>
+                    <button onclick="login()" class="btn-primary">Ingresar</button>
+                </div>
+                
+                <div id="registerForm" class="auth-form">
+                    <h2>Únete a JessJael</h2>
+                    <input type="text" id="registerUsername" placeholder="Nombre de usuario" required>
+                    <input type="password" id="registerPassword" placeholder="Contraseña" required>
+                    <input type="password" id="confirmPassword" placeholder="Confirmar contraseña" required>
+                    <button onclick="register()" class="btn-primary">Crear Cuenta</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Página Principal (después del login) -->
+    <div id="mainPage" class="page">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo-container">
+                    <img src="logo.png" alt="JessJael Logo" class="nav-logo-img">
+                    <h2 class="nav-logo">JessJael</h2>
+                </div>
+                <div class="nav-links">
+                    <a href="#" onclick="showSection('home')">Inicio</a>
+                    <a href="#" onclick="showSection('damas')">Damas</a>
+                    <a href="#" onclick="showSection('caballeros')">Caballeros</a>
+                    <a href="#" onclick="showSection('contacto')">Contacto</a>
+                    <a href="#" onclick="showSection('cart')" class="cart-link">
+                        🛒 Carrito <span id="cartCount" class="cart-badge">0</span>
+                    </a>
+                    <button id="adminBtn" onclick="showSection('admin')" style="display: none;" class="btn-admin">Panel Admin</button>
+                </div>
+                <div class="user-info">
+                    <span id="userDisplay"></span>
+                    <button onclick="showSection('profile')" class="btn-profile">Mi Perfil</button>
+                    <button onclick="logout()" class="btn-logout">Salir</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Sección Inicio -->
+        <section id="homeSection" class="content-section active">
+            <div class="banner">
+                <div class="banner-content">
+                    <h1 class="animate-slide-up">Descubre la Nueva Colección</h1>
+                    <p class="animate-slide-up delay-1">Estilo, elegancia y comodidad en cada prenda</p>
+                    <div class="banner-buttons animate-slide-up delay-2">
+                        <button onclick="showSection('damas')" class="btn-primary">Moda Damas</button>
+                        <button onclick="showSection('caballeros')" class="btn-secondary">Moda Caballeros</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Damas -->
+        <section id="damasSection" class="content-section">
+            <div class="section-header">
+                <h2>Colección Damas</h2>
+                <p>Elegancia y sofisticación para la mujer moderna</p>
+            </div>
+            
+            <div class="category-tabs">
+                <button class="category-btn active" onclick="filterDamas('todas')">Todas</button>
+                <button class="category-btn" onclick="filterDamas('vestidos')">Vestidos</button>
+                <button class="category-btn" onclick="filterDamas('faldas')">Faldas</button>
+                <button class="category-btn" onclick="filterDamas('blusas')">Blusas</button>
+                <button class="category-btn" onclick="filterDamas('bodys')">Bodys</button>
+                <button class="category-btn" onclick="filterDamas('cinturones')">Cinturones</button>
+                <button class="category-btn" onclick="filterDamas('carteras')">Carteras</button>
+            </div>
+            
+            <div class="products-grid" id="damasProducts"></div>
+        </section>
+
+        <!-- Sección Caballeros -->
+        <section id="caballerosSection" class="content-section">
+            <div class="section-header">
+                <h2>Colección Caballeros</h2>
+                <p>Estilo y distinción para el hombre de hoy</p>
+            </div>
+            
+            <div class="category-tabs">
+                <button class="category-btn active" onclick="filterCaballeros('todos')">Todos</button>
+                <button class="category-btn" onclick="filterCaballeros('camisetas')">Camisetas</button>
+                <button class="category-btn" onclick="filterCaballeros('camisas')">Camisas</button>
+                <button class="category-btn" onclick="filterCaballeros('busos')">Busos</button>
+                <button class="category-btn" onclick="filterCaballeros('pantalones_deportivos')">Pantalones Deportivos</button>
+                <button class="category-btn" onclick="filterCaballeros('pantalonetas')">Pantalonetas</button>
+            </div>
+            
+            <div class="products-grid" id="caballerosProducts"></div>
+        </section>
+
+        <!-- Carrito de Compras -->
+        <section id="cartSection" class="content-section">
+            <div class="section-header">
+                <h2>Mi Carrito de Compras</h2>
+            </div>
+            <div id="cartItems" class="cart-container"></div>
+            <div id="cartTotal" class="cart-total"></div>
+            <button onclick="finalizarPedido()" class="btn-primary" id="finalizarBtn">Finalizar Pedido</button>
+        </section>
+
+        <!-- Modal Finalizar Pedido -->
+        <div id="finalizeModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeFinalizeModal()">&times;</span>
+                <h3>✨ Finalizar Pedido</h3>
+                <p>Por favor ingresa tus datos para que el administrador pueda contactarte y realizar el envío.</p>
+                <div class="finalize-form">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <input type="text" id="customerFirstName" placeholder="Nombre *" required>
+                        <input type="text" id="customerLastName" placeholder="Apellido *" required>
+                    </div>
+                    <input type="tel" id="customerPhone" placeholder="📱 Número de celular *" required>
+                    <input type="email" id="customerEmail" placeholder="📧 Correo electrónico *" required>
+                    <input type="text" id="customerLocation" placeholder="📍 Ubicación (ej. Los Ríos - Ventanas - La Ercilia) *" required>
+                    <textarea id="customerNotes" rows="3" placeholder="📝 Observaciones / Instrucciones de entrega (opcional)"></textarea>
+                    <button onclick="submitFinalOrder()" class="btn-primary">Enviar Pedido 🚀</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección Contacto -->
+        <section id="contactoSection" class="content-section">
+            <div class="section-header">
+                <h2>Contáctanos</h2>
+                <p>Estamos aquí para ayudarte</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-form">
+                    <h3>Envíanos un mensaje</h3>
+                    <input type="text" id="contactName" placeholder="Tu nombre" required>
+                    <input type="email" id="contactEmail" placeholder="Tu email" required>
+                    <textarea id="contactMessage" placeholder="Tu mensaje..." rows="5" required></textarea>
+                    <button onclick="enviarMensaje()" class="btn-primary">Enviar Mensaje</button>
+                </div>
+                <div class="contact-info">
+                    <h3>Información de Contacto</h3>
+                    <div class="info-item">
+                        <strong>📧 Email:</strong>
+                        <p>landismindiola@gmail.com</p>
+                    </div>
+                    <div class="info-item">
+                        <strong>📱 WhatsApp:</strong>
+                        <p>+593 97 992 7243</p>
+                    </div>
+                    <div class="info-item">
+                        <strong>📍 Ubicación:</strong>
+                        <p>Los Ríos - Ventanas - La Ercilia</p>
+                    </div>
+                    <div class="info-item">
+                        <strong>🕐 Horarios:</strong>
+                        <p>Lunes a Sábado: 9:00 AM - 7:00 PM</p>
+                    </div>
+
+            </div>
+        </section>
+
+        <!-- Sección Perfil -->
+        <section id="profileSection" class="content-section">
+            <div class="section-header">
+                <h2>Mi Perfil</h2>
+                <p>Administra tu información personal</p>
+            </div>
+            <div class="profile-container">
+                <div class="profile-card">
+                    <h3>Información de Usuario</h3>
+                    <div class="profile-info">
+                        <p><strong>Usuario actual:</strong> <span id="profileUsername"></span></p>
+                    </div>
+                    <button onclick="showChangeCredentials()" class="btn-primary">Cambiar Credenciales</button>
+                </div>
+            </div>
+            
+            <!-- Modal para cambiar credenciales -->
+            <div id="changeCredentialsModal" class="modal">
+                <div class="modal-content">
+                    <span class="close" onclick="closeChangeCredentials()">&times;</span>
+                    <h3>Cambiar Credenciales</h3>
+                    <div class="credentials-form">
+                        <label>Contraseña Actual:</label>
+                        <input type="password" id="currentPassword" placeholder="Contraseña actual" required>
+                        
+                        <label>Nuevo Usuario (opcional):</label>
+                        <input type="text" id="newUsername" placeholder="Dejar vacío para mantener el actual">
+                        
+                        <label>Nueva Contraseña (opcional):</label>
+                        <input type="password" id="newPassword" placeholder="Dejar vacío para mantener la actual">
+                        
+                        <label>Confirmar Nueva Contraseña:</label>
+                        <input type="password" id="confirmNewPassword" placeholder="Confirmar nueva contraseña">
+                        
+                        <button onclick="updateCredentials()" class="btn-primary">Actualizar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Panel Admin -->
+        <section id="adminSection" class="content-section">
+            <div class="section-header">
+                <h2>Panel de Administración</h2>
+            </div>
+            <div class="admin-panel">
+                <div class="admin-tabs">
+                    <button class="admin-tab-btn active" onclick="switchAdminTab('usuarios')">Usuarios Registrados</button>
+                    <button class="admin-tab-btn" onclick="switchAdminTab('pedidos')">Pedidos</button>
+                    <button class="admin-tab-btn" onclick="switchAdminTab('enviados')">Enviados</button>
+                    <button class="admin-tab-btn" onclick="switchAdminTab('mensajes')">Mensajes</button>
+                    <button class="admin-tab-btn" onclick="switchAdminTab('credentials')">Cambiar Credenciales</button>
+                </div>
+                <div id="adminUsuarios" class="admin-content active"></div>
+                <div id="adminPedidos" class="admin-content"></div>
+                <div id="adminEnviados" class="admin-content"></div>
+                <div id="adminMensajes" class="admin-content"></div>
+                <div id="adminCredentials" class="admin-content">
+                    <div class="admin-credentials-form">
+                        <h3>Cambiar Credenciales de Administrador</h3>
+                        <label>Contraseña Actual:</label>
+                        <input type="password" id="adminCurrentPassword" placeholder="Contraseña actual" required>
+                        
+                        <label>Nuevo Usuario (opcional):</label>
+                        <input type="text" id="adminNewUsername" placeholder="Dejar vacío para mantener 'admin'">
+                        
+                        <label>Nueva Contraseña (opcional):</label>
+                        <input type="password" id="adminNewPassword" placeholder="Dejar vacío para mantener la actual">
+                        
+                        <label>Confirmar Nueva Contraseña:</label>
+                        <input type="password" id="adminConfirmNewPassword" placeholder="Confirmar nueva contraseña">
+                        
+                        <button onclick="updateAdminCredentials()" class="btn-primary">Actualizar Credenciales</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="notification" class="notification"></div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
